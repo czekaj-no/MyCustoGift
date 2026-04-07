@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Gry, quizy i audio dla firm | MyCustoGift — Oferta B2B{% endblock %}
+{% block description %}Wyróżnij się wśród firm! Tworzymy personalizowane gry, quizy i nagrania, które budują relacje i robią efekt WOW. Sprawdź, co możemy zrobić dla Twojej Firmy.{% endblock %}
+
+{% block content %}
+
+<section class="business-intro-section">
+  <div class="page-container">
+    <h2 class="section-title">Dla Firm, które chcą zaskoczyć</h2>
+
+    <div class="business-intro-wrapper">
+      <div class="business-text">
+        <p>
+          Witasz nowych pracowników? Dziękujesz stałym klientom? A może organizujesz akcję marketingową? Z nami stworzysz coś naprawdę oryginalnego!<br>
+          <p>Oferujemy interaktywne gry, quizy, zaproszenia i audiobooki, które<b> budują relacje, wzmacniają wizerunek i wywołują emocje.</b></p>
+        </p>
+        <p>
+          Każdy projekt powstaje od zera – zgodnie z Twoimi celami, brandingiem i odbiorcami.
+        </p>
+        <p>
+         <p> Wyróżnij się czymś, czego nie da się kupić na półce – niech Cię zapamiętają!</p>
+         <p> Zadbamy o pomysł, realizację i dostarczenie gotowego produktu w dowolnej formie i liczbie sztuk – <b>link, kod QR, personalizowane płyty CD/DVD w pudełkach lub personalizowane pendrivy w pudełkach</b>.
+        </p>
+
+        <div class="cta-buttons">
+          <a href="/kontakt" class="cta-button">Skontaktuj się</a>
+          <a href="/umow-spotkanie" class="cta-button dark">Umów spotkanie online</a>
+        </div>
+      </div>
+
+      <div class="business-image">
+        <img src="/static/img/prezenty_dla_firm.png" alt="Prezenty dla firm">
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<video class="center-video" width="860" height="450" autoplay muted loop playsinline>
+    <source src="{% static 'przyklady.mp4' %}" type="video/mp4">
+    Twoja przeglądarka nie obsługuje tagu wideo.
+</video>
+
+
+<section class="firm-wrapper">
+  <div class="firm-intro">
+    <h2>Co możemy zrobić dla Twojej Firmy?</h2>
+    <div class="firm-benefits-grid">
+      <div class="benefit-box">
+        <i class="fa-solid fa-gamepad"></i>
+        <h4>Zabawne gry</h4>
+        <p>Personalizowane gry komputerowe i przeglądarkowe – z humorem, fabułą i Twoją firmą w tle.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-pen-nib"></i>
+        <h4>Interaktywne quizy</h4>
+        <p>Tworzymy quizy na podstawie informacji o firmie – od logo po najdrobniejsze szczegóły.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-headphones"></i>
+        <h4>Wciągające audiobooki</h4>
+        <p>Profesjonalnie nagrane historie z lektorem i muzyką – do onboardingu, marketingu lub jako prezent.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-envelope-open-text"></i>
+        <h4>Oryginalne zaproszenia</h4>
+        <p>Zaproszenia jako gra, interaktywny quiz lub opowieść – w formie linku, kodu QR, pendrive’a albo płyty.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-people-group"></i>
+        <h4>Kreatywne onboardingi</h4>
+        <p>Zaskocz nowego pracownika onboardingiem w formie gry lub spersonalizowanego audio-wprowadzenia.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-gift"></i>
+        <h4>Wyjątkowe podziękowania</h4>
+        <p>Zabawny lub wzruszający prezent w formie gry, nagrania lub opowieści – od firmy dla zespołu.</p>
+      </div>
+    </div>
+  </div>
+
+
+<section class="formaty-section">
+  <h2 class="section-title">W jakiej formie?</h2>
+  <div class="formats-grid">
+    <div class="format-box">
+      <img src="{% static 'img/online.png' %}" alt="Online">
+      <p>Online – osadzone na stronie</p>
+    </div>
+    <div class="format-box">
+      <img src="{% static 'img/download-file.png' %}" alt="Plik do pobrania">
+      <p>Plik do pobrania lub link</p>
+    </div>
+    <div class="format-box">
+      <img src="{% static 'img/qr-code.png' %}" alt="Kod QR">
+      <p>Kod QR do odczytu</p>
+    </div>
+    <div class="format-box">
+      <img src="{% static 'img/cd.png' %}" alt="Płyta CD">
+      <p>Płyta CD/DVD w pudełku</p>
+    </div>
+    <div class="format-box">
+      <img src="{% static 'img/pendrive.png' %}" alt="Pendrive">
+      <p>Pendrive w pudełku</p>
+    </div>
+    <div class="format-box">
+      <img src="{% static 'img/cd.png' %}" alt="Zestaw">
+      <p>Zestaw: pendrive + płyta + pudełko</p>
+    </div>
+    <div class="format-box">
+      <img src="{% static 'img/card.png' %}" alt="Kartka z kodem">
+      <p>Książeczka lub kartka z kodem QR</p>
+    </div>
+    <div class="format-box">
+      <img src="{% static 'img/giftbox.png' %}" alt="Pakiet prezentowy">
+      <p>Box prezentowy ustalany indywidualnie</p>
+    </div>
+    <div class="format-box">
+      <img src="{% static 'img/client-idea.png' %}" alt="Pomysł klienta">
+      <p>Masz inny pomysł?<br>My go zrealizujemy!</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="business-intro-section">
+  <div class="page-container">
+    <h2 class="section-title">Dlaczego warto?</h2>
+
+    <div class="business-intro-wrapper">
+      <ul class="firm-benefits-list two-columns">
+        <li>✅ Personalizacja od A do Z</li>
+        <li>✅ Zero gotowców – 100% kreatywności</li>
+        <li>✅ Silne zaangażowanie uczestników</li>
+        <li>✅ Pełne dopasowanie do celów firmy</li>
+        <li>✅ Emocje, które budują relację</li>
+        <li>✅ Format, który wyróżni Twoją markę</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+      <div class="firm-steps">
+        <h2>Jak wygląda współpraca?</h2>
+    <div class="step-boxes">
+      <div class="step-box"><span>1</span><p>Krótka rozmowa online lub w biurze – poznajemy Twoje potrzeby.
+</p>  <i class="fas fa-comments step-icon"></i>
+</div>
+      <div class="step-box"><span>2</span><p>Przedstawiamy pomysł, zakres i cenę. Ustalamy szczegóły.</p><i class="fas fa-lightbulb step-icon"></i></div>
+      <div class="step-box"><span>3</span><p>Przedstawiamy wstępny projekt, wprowadzamy Twoje poprawki.</p><i class="fas fa-pen-to-square step-icon"></i></div>
+      <div class="step-box"><span>4</span><p>Otrzymujesz gotowy produkt w wybranej liczbie i formie. Rewelacja!!!</p>  <i class="fas fa-trophy step-icon success-icon"></i>
+</div>
+    </div>
+
+
+         <div class="cta-buttons">
+          <a href="/kontakt" class="cta-button">Skontaktuj się</a>
+          <a href="/umow-spotkanie" class="cta-button">Umów spotkanie online</a>
+        </div>
+  </div>
+
+
+<section class="company-testimonials hideme">
+  <h2>Zaufali nam</h2>
+  <div class="testimonial-grid">
+
+    <!-- Firma 1 -->
+    <div class="testimonial-card">
+      <img src="{% static 'img/logo_firmy1.png' %}" alt="Logo firmy 1" class="company-logo">
+      <p class="testimonial-text">
+        „To było coś zupełnie innego niż wszystkie dotychczasowe onboardingi. Nasi nowi pracownicy byli zachwyceni – i w końcu zapamiętali wszystko!”
+      </p>
+      <p class="testimonial-author">HR Manager, NovaTech</p>
+    </div>
+
+    <!-- Firma 2 -->
+    <div class="testimonial-card">
+      <img src="{% static 'img/logo_firmy2.png' %}" alt="Logo firmy 2" class="company-logo">
+      <p class="testimonial-text">
+        „Stworzyliście dla nas onboarding, o którym mówiła cała firma. Świetna produkcja, dowcip, klimat… i pełna automatyzacja!”
+      </p>
+      <p class="testimonial-author">Employer Branding Specialist, XYZ Corp</p>
+    </div>
+
+    <!-- Firma 3 -->
+    <div class="testimonial-card">
+      <img src="{% static 'img/logo_firmy3.png' %}" alt="Logo firmy 3" class="company-logo">
+      <p class="testimonial-text">
+        „Nie tylko zaoszczędziliśmy czas zespołu HR, ale też zrobiliśmy świetne pierwsze wrażenie. MyCustoGift robi robotę!”
+      </p>
+      <p class="testimonial-author">People Partner, FutureSpace</p>
+    </div>
+
+      <!-- Firma 4 -->
+    <div class="testimonial-card">
+      <img src="{% static 'img/logo_firmy3.png' %}" alt="Logo firmy 3" class="company-logo">
+      <p class="testimonial-text">
+        „Nie tylko zaoszczędziliśmy czas zespołu HR, ale też zrobiliśmy świetne pierwsze wrażenie. MyCustoGift robi robotę!”
+      </p>
+      <p class="testimonial-author">People Partner, FutureSpace</p>
+    </div>
+
+      <!-- Firma 5 -->
+    <div class="testimonial-card">
+      <img src="{% static 'img/logo_firmy3.png' %}" alt="Logo firmy 3" class="company-logo">
+      <p class="testimonial-text">
+        „Nie tylko zaoszczędziliśmy czas zespołu HR, ale też zrobiliśmy świetne pierwsze wrażenie. MyCustoGift robi robotę!”
+      </p>
+      <p class="testimonial-author">People Partner, FutureSpace</p>
+    </div>
+
+      <!-- Firma 6 -->
+    <div class="testimonial-card">
+      <img src="{% static 'img/logo_firmy3.png' %}" alt="Logo firmy 3" class="company-logo">
+      <p class="testimonial-text">
+        „Nie tylko zaoszczędziliśmy czas zespołu HR, ale też zrobiliśmy świetne pierwsze wrażenie. MyCustoGift robi robotę!”
+      </p>
+      <p class="testimonial-author">People Partner, FutureSpace</p>
+    </div>
+  </div>
+
+    <div class="cta-buttons">
+          <a href="/kontakt" class="cta-button">Skontaktuj się</a>
+          <a href="/umow-spotkanie" class="cta-button dark">Umów spotkanie online</a>
+        </div>
+
+</section>
+
+
+
+<div class="firm-faq">
+  <h2>Najczęściej zadawane pytania</h2>
+
+  <h3>🎨 O produkcie i współpracy</h3>
+  <details>
+    <summary>Czy tworzycie produkt od zera, czy na podstawie szablonu?</summary>
+    <p>Dla firm tworzymy każdy projekt od podstaw – bez gotowych szablonów. Nasze rozwiązania są szyte na miarę, zgodnie z celami, tonem komunikacji i potrzebami Twojej organizacji.</p>
+  </details>
+  <details>
+    <summary>Czy mogę wnieść własne pomysły, teksty lub branding?</summary>
+    <p>Oczywiście! Możemy wpleść w projekt Twoje logo, kolory, hasła, treści czy nawet charakterystyczny żargon firmowy. Współtworzymy z klientami unikalne doświadczenie.</p>
+  </details>
+  <details>
+    <summary>Jak wygląda proces współpracy krok po kroku?</summary>
+    <p>Najpierw przeprowadzamy krótką konsultację online lub na miejscu. Następnie otrzymujesz koncepcję i wstępną wycenę. Po akceptacji i podpisaniu umowy przystępujemy do realizacji. Na koniec otrzymujesz gotowy produkt wraz z dokumentacją i instrukcją.</p>
+  </details>
+  <details>
+    <summary>Czy możemy liczyć na Twoje doradztwo kreatywne?</summary>
+    <p>Tak – oferujemy pełne wsparcie koncepcyjne. Pomożemy wybrać formę, mechanikę, styl narracji oraz podpowiemy, jak najlepiej zaangażować uczestników.</p>
+  </details>
+  <details>
+    <summary>Czy mogę otrzymać wersję demo lub przykład realizacji?</summary>
+    <p>Tak – dysponujemy przykładami wcześniejszych realizacji (anonimizowanych), które pokazujemy na spotkaniu. Możemy też przygotować dedykowany prototyp za dodatkową opłatą.</p>
+  </details>
+
+  <h3>🕓 Terminy i zamówienia</h3>
+  <details>
+    <summary>Ile trwa realizacja?</summary>
+    <p>Standardowy czas realizacji to 10–30 dni roboczych. W przypadku projektów złożonych lub wieloetapowych termin ustalamy indywidualnie. Możliwa jest również ekspresowa realizacja – wyceniamy ją oddzielnie.</p>
+  </details>
+  <details>
+    <summary>Czy mogę zamówić tylko jedną grę lub quiz?</summary>
+    <p>Jak najbardziej! Tworzymy także jednostkowe projekty – np. jako wyjątkowy prezent z okazji jubileuszu, awansu czy pożegnania pracownika.</p>
+  </details>
+  <details>
+    <summary>Czy mogę zamówić wiele wersji jednej gry (np. dla różnych działów)?</summary>
+    <p>Tak – tworzymy gry i quizy z możliwością klonowania i modyfikacji treści. Dzięki temu możesz łatwo wdrożyć projekt w wielu zespołach, oddziałach czy językach.</p>
+  </details>
+
+  <h3>📦 Format i dostawa</h3>
+  <details>
+    <summary>Jak wygląda dostawa?</summary>
+    <p>Oferujemy pliki do pobrania, pendrive'y z grawerem, płyty CD/DVD z nadrukiem w personalizowanych pudełkach, a także kody QR. Możemy przygotować także wersję online lub wersję do umieszczenia na firmowym intranecie.</p>
+  </details>
+  <details>
+    <summary>Czy można udostępnić grę pracownikom na stronie firmowej?</summary>
+    <p>Tak. Możemy przygotować wersję osadzaną na stronie internetowej albo nadającą się do pobrania. Wspieramy także wdrożenia w zamkniętym środowisku intranetowym.</p>
+  </details>
+  <details>
+    <summary>Czy przygotowujecie wersje w języku angielskim lub innych językach?</summary>
+    <p>Tak – możemy dostarczyć projekt w języku angielskim, niemieckim, francuskim, rosyjskim lub innym (również wielojęzycznym). Współpracujemy z doświadczonymi tłumaczami i lektorami.</p>
+  </details>
+
+  <h3>💰 Koszty i formalności</h3>
+  <details>
+    <summary>Ile kosztuje projekt?</summary>
+    <p>Cena zależy od złożoności projektu, długości narracji, liczby wersji i formy dostawy. Po krótkim spotkaniu przedstawiamy konkretną wycenę. Pracujemy również w oparciu o budżet klienta.</p>
+  </details>
+  <details>
+    <summary>Jakie są dostępne formy płatności?</summary>
+    <p>Standardowo wystawiamy fakturę z terminem płatności 30 dni. Na życzenie oferujemy faktury zaliczkowe lub płatność częściową (np. 50/50).</p>
+  </details>
+  <details>
+    <summary>Czy wystawiacie faktury?</summary>
+    <p>Tak – wystawiamy faktury bez VAT (firma jest zwolniona z VAT). Dla instytucji publicznych przygotowujemy pełną dokumentację zgodną z procedurami.</p>
+  </details>
+  <details>
+    <summary>Czy otrzymam dokumentację wdrożeniową?</summary>
+    <p>Tak. Wraz z produktem przekazujemy instrukcje użytkowania, plik z hasłami (jeśli dotyczy) oraz dane kontaktowe do wsparcia technicznego.</p>
+  </details>
+
+  <h3>🔐 Bezpieczeństwo i pomoc</h3>
+  <details>
+    <summary>Czy mogę najpierw porozmawiać i omówić potrzeby?</summary>
+    <p>Oczywiście – bezpłatnie. Możemy spotkać się online lub u nas. Dzięki rozmowie lepiej zrozumiemy Twoje potrzeby i zaproponujemy najbardziej efektywne rozwiązanie.</p>
+  </details>
+  <details>
+    <summary>Czy moje dane i materiały są bezpieczne?</summary>
+    <p>Tak – wszystkie przekazane pliki i informacje traktujemy jako poufne. Możemy podpisać umowę NDA, a także zapewniamy szyfrowaną wymianę danych i bezpieczne przechowywanie.</p>
+  </details>
+  <details>
+    <summary>Czy projekt zawiera prawa do użytkowania komercyjnego?</summary>
+    <p>Tak. Otrzymujesz licencję na wewnętrzne lub zewnętrzne użytkowanie projektu – zgodnie z ustaleniami w umowie. Możemy dopasować licencję do potrzeb Twojej organizacji.</p>
+  </details>
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+{% endblock %}

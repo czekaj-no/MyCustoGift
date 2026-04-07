@@ -1,0 +1,26 @@
+.idea/
+mycustogame/.idea/
+.git-backups/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+mycustogame/myproject/venv/
+
+# Env and local data
+.env
+*.sqlite3
+db.sqlite3
+media/
+static/
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db

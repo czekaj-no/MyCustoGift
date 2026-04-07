@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ product.name }} | MyCustoGift
+{% endblock %}
+
+{% block description %}
+    {{ product.short_description|default:"Zobacz wyjątkowy prezent stworzony na miarę!" }}
+{% endblock %}
+
+{% block og_title %}
+    {{ product.name }} | MyCustoGift
+{% endblock %}
+
+{% block og_description %}
+    {{ product.short_description|default:"Zobacz wyjątkowy prezent stworzony na miarę!" }}
+{% endblock %}
+
+{% block og_image %}
+    {{ product.image.url }}
+{% endblock %}
+
+
+{% block content %}
+<section class="product-detail">
+  <div class="product-container">
+
+    <div class="product-image">
+  <!-- główne zdjęcie -->
+  <img src="{{ product.image.url }}" alt="{{ product.title }}" class="main-image">
+
+  <!-- galeria miniatur -->
+  {% if product.images.all %}
+    <div class="product-gallery">
+          <img src="{{ product.image.url }}" alt="{{ product.title }} (główne)" class="thumbnail">
+      {% for img in product.images.all %}
+        <img src="{{ img.image.url }}" alt="{{ product.title }} - zdjęcie {{ forloop.counter }}" class="thumbnail">
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+    <div class="product-info">
+      <h1>{{ product.title }}</h1>
+      <p class="product-description">{{ product.short_description }}</p>
+      <p class="product-price">{{ product.price }} zł</p>
+
+    <a href="{% url 'add_to_cart' product.slug %}" class="btn-buy">Dodaj do koszyka</a>
+
+   {% if product.category == "gra" and product.downloadable_file %}
+  <a href="{{ product.downloadable_file.url }}" class="cta-button dark" download>Pobierz i zagraj</a>
+
+{% elif product.category == "quiz" and product.downloadable_file %}
+  <a href="{{ product.downloadable_file.url }}" class="cta-button dark" download>Pobierz i sprawdź się</a>
+
+{% elif product.category == "audiobook" or product.category == "plyta" %}
+  {% if product.downloadable_file %}
+    <button class="cta-button dark" onclick="togglePlayer()">🎧 Przesłuchaj fragment</button>
+    <div id="audio-player" style="display:none; margin-top: 20px;">
+      <audio controls style="width: 100%; max-width: 400px;">
+        <source src="{{ product.downloadable_file.url }}" type="audio/mpeg">
+        Twoja przeglądarka nie obsługuje odtwarzacza audio.
+      </audio>
+    </div>
+  {% else %}
+    <p>Fragment audio będzie wkrótce dostępny.</p>
+  {% endif %}
+{% endif %}
+
+<div class="product-options">
+  <p><strong>W cenie otrzymujesz:</strong></p>
+  <ul class="included-options">
+    <li>✅ Plik cyfrowy do pobrania</li>
+  </ul>
+
+<p><strong>Opcje dodatkowe:</strong></p>
+<ul class="extra-options">
+  <li>
+    <label>
+      <input type="checkbox" onchange="toggleQuantity(this, 'cd')">
+      Personalizowana płyta + pudełko (+49zł)
+    </label>
+    <div class="quantity-box" id="quantity-cd">
+      <label>Ilość:</label>
+      <input type="number" min="1" value="1">
+      <p class="quantity-info">Każda kolejna płyta 30% taniej!</p>
+    </div>
+  </li>
+  <li>
+    <label>
+      <input type="checkbox" onchange="toggleQuantity(this, 'usb')">
+      Personalizowany pendrive + pudełko(+59zł)
+    </label>
+    <div class="quantity-box" id="quantity-usb">
+      <label>Ilość:</label>
+      <input type="number" min="1" value="1">
+      <p class="quantity-info">Każdy kolejny pendrive 30% taniej!</p>
+    </div>
+  </li>
+   <li>
+    <label>
+      <input type="checkbox" onchange="toggleQuantity(this, 'usb+cd')">
+      Zestaw: płyta + pendrive + pudełko (+79zł)
+    </label>
+    <div class="quantity-box" id="quantity-usb+cd">
+      <label>Ilość:</label>
+      <input type="number" min="1" value="1">
+      <p class="quantity-info">Każdy kolejny zestaw 30% taniej!</p>
+    </div>
+  </li>
+</ul>
+
+
+  <div class="form-preview-link">
+    <a href="#personalizacja-podglad" class="cta-button small dark">Zobacz, co możesz spersonalizować</a>
+  </div>
+</div>
+
+
+
+
+    </div>
+
+  </div>
+  <div class="product-description">
+    {{ product.description|linebreaks }}
+    {% if product.custom_form %}
+<div id="personalizacja-podglad" class="form-preview-wrapper">
+  <h3>🔧 Podgląd personalizacji</h3>
+  <p class="form-preview-note">Tak wygląda formularz do personalizacji, który wypełniasz po zakupie.</p>
+
+  <form class="form-preview-box">
+    {% for field in product.custom_form.fields.all %}
+      <div class="form-preview-field">
+        <label>{{ field.label }}</label>
+        {% if field.field_type == 'text' %}
+          <input type="text" disabled placeholder="pole tekstowe">
+        {% elif field.field_type == 'textarea' %}
+          <textarea disabled rows="2" placeholder="pole wielowierszowe"></textarea>
+        {% elif field.field_type == 'file' %}
+          <input type="file" disabled>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </form>
+</div>
+{% endif %}
+
+  </div>
+</section>
+
+<section class="related-products">
+  <h2>Może Ci się też spodobać</h2>
+  <div class="products-grid">
+    {% for item in similar_products %}
+      <div class="product-card">
+        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.price }} zł</p>
+        {% if product.short_description %}
+  <p class="product-short">{{ product.short_description }}</p>
+{% endif %}
+        <a href="{% url 'product_detail' item.slug %}" class="btn-action">Zobacz</a>
+      </div>
+    {% endfor %}
+  </div>
+  <!-- Lightbox -->
+<div id="lightbox" style="display:none;">
+  <span id="lightbox-close">&times;</span>
+  <span id="lightbox-prev">&#10094;</span>
+  <img id="lightbox-img" src="" alt="">
+  <span id="lightbox-next">&#10095;</span>
+</div>
+
+</section>
+{% endblock %}

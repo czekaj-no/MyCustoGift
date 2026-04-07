@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block title %}MyCustoGift – personalizowane prezenty cyfrowe z duszą{% endblock %}
+{% block description %}Tworzymy cyfrowe i w pełni spersonalizowane prezenty: gry, quizy i najróżniejsze nagrania audio. Nasze prezenty bawią, wzruszają i zostają w pamięci na lata.{% endblock %}
+
+
+{% block content %}
+
+
+<section class="business-intro-section">
+  <div class="page-container">
+    <h2 class="section-title">Podaruj prezent, którego nikt się nie spodziewa
+
+</h2>
+
+    <div class="business-intro-wrapper">
+      <div class="business-text">
+        <p>
+          Zamów grę, quiz lub opowieść stworzoną specjalnie dla bliskiej Ci osoby. <b>Z imieniem, zdjęciami, wspomnieniami i humorem, który rozumiecie tylko Wy.</b>
+          <p>Zaskocz. Rozbaw. Wzrusz. Tak wygląda prezent, który zostaje w pamięci!</p>
+          <p>📦 Format? Do wyboru: plik do pobrania, pendrive z grawerem, płyta z opakowaniem, a nawet kod QR, który można wręczyć jak bilet do tajemniczego świata.</p>
+          <p>💡 Czas dostawy? <b>2–3 dni robocze</b> po otrzymaniu personalizacji.</p>
+          <p>💬 Kontakt? Całość załatwisz online — szybko i wygodnie.</p>
+
+        <div class="cta-buttons">
+          <a href="/sklep" class="cta-button">Przeglądaj prezenty</a>
+          <a href="/sklep/zagraj" class="cta-button dark">Zagraj w nasze gry</a>
+        </div>
+      </div>
+
+      <div class="individual-image">
+        <img src="/static/img/personalizuj_gre.png" alt="Prezenty dla firm">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="carousel-section">
+  <h2>Zobacz przykłady</h2>
+  <div class="carousel-container"> <!-- NIE ruszamy tej klasy -->
+    <div class="carousel-wrapper-with-arrows carousel"> <!-- TYLKO tu dodajemy .carousel -->
+      <button class="carousel-btn carousel-prev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="carousel-track-wrapper">
+        <div class="carousel-track">
+          <div class="carousel-item">
+            <h3>Gra na ślub przyjaciół</h3>
+            <img src="{% static 'img/miłość.png' %}" alt="Śmieszna gra personalizowana na ślub">
+          </div>
+          <div class="carousel-item">
+            <h3>Opowieść na walentynki</h3>
+            <img src="{% static 'img/przysiega.png' %}" alt="Personalizowane audio Sto powodów, dla których Cię kocham">
+          </div>
+          <div class="carousel-item">
+            <h3>Poradnik na 18 urodziny</h3>
+            <img src="{% static 'img/zabawny_personalizowany_prezent_poradnik_na_18_urodziny.png' %}" alt="Zabawny poradnik na 18 urodziny">
+          </div>
+          <div class="carousel-item">
+            <h3>Astrologiczna opowieść</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Komunikacja">
+          </div>
+          <div class="carousel-item">
+            <h3>Bajka dla chrześniaka</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Adopcja psów">
+          </div>
+          <div class="carousel-item">
+            <h3>Audiobook dla babci</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Podstawy treningu">
+          </div>
+          <div class="carousel-item">
+            <h3>Quiz dla przyszłego Taty</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Zaawansowany trening">
+          </div>
+          <div class="carousel-item">
+            <h3>Gra urodzinowa dla Ewy</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Warsztaty grupowe">
+          </div>
+        </div>
+      </div>
+      <button class="carousel-btn carousel-next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="firm-wrapper">
+  <div class="firm-intro">
+    <h2>Dla kogo?</h2>
+    <div class="firm-benefits-grid">
+      <div class="benefit-box">
+        <i class="fa-solid fa-heart"></i>
+        <h4>Partner / Partnerka</h4>
+        <p>Gra lub opowieść z humorem, fabułą i Waszymi wspomnieniami. Idealna na rocznicę, walentynki czy bez okazji.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-child"></i>
+        <h4>Dzieci młodsze i starsze</h4>
+        <p> Quizy, gry i bajki z imieniem, zdjęciem czy marzeniem dziecka – na urodziny, Dzień Dziecka i nie tylko.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-person-cane"></i>
+        <h4>Rodzice i dziadkowie</h4>
+        <p>Opowieści i podziękowania nagrane z myślą o nich. Ciepły, wzruszający prezent na święta, jubileusze i inne okazje.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-people-group"></i>
+        <h4>Przyjaciele i rodzeństwo</h4>
+        <p>Zabawna gra, quiz o Was lub absurdalna opowieść z Wami w roli głównej – świetny pomysł na prezent „z jajem”.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-champagne-glasses"></i>
+        <h4>Świadek / Świadkowa</h4>
+        <p>Zaskocz personalizowaną grą lub historią o Waszych wspólnych akcjach i przygotowaniach do ślubu.</p>
+      </div>
+      <div class="benefit-box">
+        <i class="fa-solid fa-user-tie"></i>
+        <h4>Dla Firm i Zespołów</h4>
+        <p>Do onboardingu, integracji, rekrutacji lub jako wyjątkowy prezent firmowy lub zaproszenie na wydarzenie.</p>
+        <a href="/dla-firm" class="tile-link">➡️ Zobacz ofertę dla firm</a>
+      </div>
+    </div>
+  </div>
+
+
+
+<section class="business-intro-section">
+  <div class="page-container">
+    <h2 class="section-title">Na jaką okazję?</h2>
+
+    <div class="business-intro-wrapper">
+      <ul class="firm-benefits-list two-columns">
+         <li>🎂 Urodziny i święta</li>
+          <li>💕 Rocznice i walentynki</li>
+          <li>🍾 Wieczór panieński / kawalerski</li>
+          <li>✉️ Zaproszenia na ślub / wesele</li>
+
+          <li>💍 Zaręczyny i ślub</li>
+          <li>🍼 Narodziny dziecka / baby shower</li>
+          <li>👋 Awans / podziękowanie</li>
+          <li>🏆 Osiemnastki i jubileusze</li>
+
+        </ul>
+    </div>
+
+  <section class="product-category">
+    <h2 class="section-title">Jak to działa?</h2>
+    <div class="step-boxes">
+     <div class="step-box"><span>1</span>Wybierasz produkt i finalizujesz zamówienie – na maila otrzymasz prostą instrukcję krok po kroku.</div>
+<div class="step-box"><span>2</span>W zakładce <strong>Moje Konto</strong> podajesz dane do personalizacji: imiona, zdjęcia, datę urodzenia, historie i inne szczegóły.</div>
+<div class="step-box"><span>3</span>My zajmujemy się resztą – tworzymy grę, quiz lub nagranie w wybranym stylu.</div>
+<div class="step-box"><span>4</span>Gotowy prezent trafia do Ciebie w 2–3 dni robocze – jako plik, kod QR, pendrive lub płyta z opakowaniem.</div>
+
+  </div>
+
+
+<div class="cta-buttons">
+        <a href="/sklep" class="cta-button">Przeglądaj prezenty</a>
+        <a href="/sklep/zagraj" class="cta-button dark">Zagraj w nasze gry</a>
+      </div>
+
+</section>
+
+<section class="personalization-info">
+  <h2>Prosty i bezpieczny sposób personalizacji</h2>
+
+  <p>
+    Po zakupie otrzymasz dostęp do formularza w Moje Konto. Uzupełnienie go zajmie Ci kilka minut i jest banalnie proste.
+  </p>
+  <p>
+    Formularz jest w pełni bezpieczny – Twoje dane są chronione, a po realizacji zostaną na zawsze usunięte z systemu.
+  </p>
+  <p>
+    Każda gra, quiz czy nagranie audio to inne elementy personalizacji – np. imię bohatera, dedykacja, cel gry, zdjęcie i wiele, wiele innych.
+  </p>
+  <p>
+    Szczegóły personalizacji znajdziesz na stronie każdego produktu.
+Zobacz przykładowy fragment takiego formularza: </p>
+</section>
+
+<!-- FORMULARZ – pierwsza para kolumn -->
+<div class="mycg-grid">
+  <!-- Kolumna 1 -->
+  <div class="mycg-col">
+    <h4>Bohater 1</h4>
+
+    <label>Imię</label>
+    <input type="text" disabled placeholder="Ewa">
+
+    <label>Zdjęcie postaci</label>
+    <div class="fake-file-input">Wybierz plik</div>
+    <img src="{% static 'img/przykladowe_zdjecie_do_gry_personalizowanej.jpg' %}" alt="Bohater 1" class="preview-img">
+
+    <label>Okrzyk bojowy</label>
+    <textarea disabled rows="2" placeholder="Giń ziemniaku!"></textarea>
+  </div>
+
+  <!-- Kolumna 2 -->
+  <div class="mycg-col">
+    <h4>Bohater 2</h4>
+
+    <label>Imię</label>
+    <input type="text" disabled placeholder="Marek">
+
+    <label>Zdjęcie postaci</label>
+    <div class="fake-file-input">Wybierz plik</div>
+    <img src="{% static 'img/przykladowe_zdjecie_do_gry_personalizowanej2.jpg' %}" alt="Bohater 2" class="preview-img">
+
+    <label>Okrzyk bojowy</label>
+    <textarea disabled rows="2" placeholder="Twój czas dobiegł końca!"></textarea>
+  </div>
+</div>
+
+<!-- FORMULARZ – druga para kolumn -->
+<div class="mycg-grid" style="margin-top: 40px;">
+  <!-- Cel rozgrywki -->
+  <div class="mycg-col">
+    <h4>Cel rozgrywki</h4>
+    <label>O co walczą bohaterowie?</label>
+    <select disabled>
+      <option selected>Pilot do TV</option>
+      <option>Ostatni kawałek pizzy</option>
+      <option>Dostęp do Wi-Fi</option>
+      <option>Wieczne uwielbienie teściowej</option>
+      <option>Złoty medal w lenistwie</option>
+    </select>
+  </div>
+
+  <!-- Dedykacja -->
+  <div class="mycg-col">
+    <h4>Dedykacja</h4>
+    <label>Dedykacja do wklejenia w grze / audiobooku</label>
+    <textarea disabled rows="3" placeholder="Kochanej Ewie – za to, że jesteś najlepszą siostrą i jeszcze lepszym przeciwnikiem w grach!"></textarea>
+  </div>
+</div>
+
+
+
+
+
+
+<section class="carousel-section">
+  <div class="carousel-container"> <!-- NIE ruszamy tej klasy -->
+    <div class="carousel-wrapper-with-arrows carousel"> <!-- TYLKO tu dodajemy .carousel -->
+      <button class="carousel-btn carousel-prev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="carousel-track-wrapper">
+        <div class="carousel-track">
+          <div class="carousel-item">
+            <h3>Gra na ślub przyjaciół</h3>
+            <img src="{% static 'img/plemnikator_3000_śmieszna_gra_personalizowana.png' %}" alt="Śmieszna gra personalizowana na ślub">
+          </div>
+          <div class="carousel-item">
+            <h3>Opowieść na walentynki</h3>
+            <img src="{% static 'img/100_powodow_dla_ktorych_cie_kocham_przyklad_personalizowane_audio.png' %}" alt="Personalizowane audio Sto powodów, dla których Cię kocham">
+          </div>
+          <div class="carousel-item">
+            <h3>Poradnik na 18 urodziny</h3>
+            <img src="{% static 'img/zabawny_personalizowany_prezent_poradnik_na_18_urodziny.png' %}" alt="Zabawny poradnik na 18 urodziny">
+          </div>
+          <div class="carousel-item">
+            <h3>Zaproszenia na wesele</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Komunikacja">
+          </div>
+          <div class="carousel-item">
+            <h3>Bajka dla chrześniaka</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Adopcja psów">
+          </div>
+          <div class="carousel-item">
+            <h3>Audiobook dla babci</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Podstawy treningu">
+          </div>
+          <div class="carousel-item">
+            <h3>Quiz dla przyszłego Taty</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Zaawansowany trening">
+          </div>
+          <div class="carousel-item">
+            <h3>Gra urodzinowa dla Ewy</h3>
+            <img src="{% static 'img/to_wlasnie_ty.png' %}" alt="Warsztaty grupowe">
+          </div>
+        </div>
+      </div>
+      <button class="carousel-btn carousel-next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<section class="company-testimonials">
+  <h2>Co mówią nasi klienci?</h2>
+  <div class="testimonial-grid">
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        „To był najlepszy prezent, jaki kiedykolwiek wręczyłam! Personalizacja była idealnie dopasowana, a reakcja obdarowanej osoby – bezcenna.”
+      </p>
+      <p class="testimonial-author">Magda K., Kraków</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        „Nie spodziewałem się, że coś tak śmiesznego i osobistego może być zrobione z taką dbałością. Polecam każdemu na prezent z efektem WOW.”
+      </p>
+      <p class="testimonial-author">Tomek R., Warszawa</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        „Audiobook był wzruszający i zabawny jednocześnie. Moja mama się popłakała i zaśmiała w jednym odcinku. To był strzał w dziesiątkę.”
+      </p>
+      <p class="testimonial-author">Natalia J., Gdańsk</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        „Audiobook był wzruszający i zabawny jednocześnie. Moja mama się popłakała i zaśmiała w jednym odcinku. To był strzał w dziesiątkę.”
+      </p>
+      <p class="testimonial-author">Natalia J., Gdańsk</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        „Audiobook był wzruszający i zabawny jednocześnie. Moja mama się popłakała i zaśmiała w jednym odcinku. To był strzał w dziesiątkę.”
+      </p>
+      <p class="testimonial-author">Natalia J., Gdańsk</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        „Audiobook był wzruszający i zabawny jednocześnie. Moja mama się popłakała i zaśmiała w jednym odcinku. To był strzał w dziesiątkę.”
+      </p>
+      <p class="testimonial-author">Natalia J., Gdańsk</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        „Audiobook był wzruszający i zabawny jednocześnie. Moja mama się popłakała i zaśmiała w jednym odcinku. To był strzał w dziesiątkę.”
+      </p>
+      <p class="testimonial-author">Natalia J., Gdańsk</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        „Audiobook był wzruszający i zabawny jednocześnie. Moja mama się popłakała i zaśmiała w jednym odcinku. To był strzał w dziesiątkę.”
+      </p>
+      <p class="testimonial-author">Natalia J., Gdańsk</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<div class="cta-buttons">
+        <a href="/sklep" class="cta-button">Przeglądaj prezenty</a>
+        <a href="/sklep/zagraj" class="cta-button dark">Zagraj w nasze gry</a>
+      </div>
+      </div>
+
+</section>
+
+
+<div class="firm-faq">
+
+ <h2>Najczęściej zadawane pytania</h2>
+
+  <h3>🎮 O produkcie</h3>
+
+  <details>
+    <summary>Czym właściwie są personalizowane gry i nagrania?</summary>
+    <p>To wyjątkowe prezenty tworzone specjalnie dla jednej osoby. Gra, quiz lub nagranie powstaje na podstawie Twoich informacji – np. imion, wspomnień, zdjęć czy żartów. To rozrywka, która mówi wprost: „To właśnie o Tobie!”</p>
+  </details>
+
+  <details>
+    <summary>Czy mogę zdecydować, co pojawi się w grze lub nagraniu?</summary>
+    <p>Tak! Po zakupie otrzymasz formularz, w którym wpiszesz imiona, fakty, relacje, zdjęcia i inne dane – na ich podstawie stworzymy spersonalizowaną historię lub przygodę.</p>
+  </details>
+
+  <details>
+    <summary>Na jakich urządzeniach mogę uruchomić prezent?</summary>
+    <p>Nagrania audio można odtwarzać na wieżach, odtwarzaczach CD, komputerach, laptopach, tabletach i smartfonach (fomat nagrania to "mp3"). Gry i quizy działają na komputerach z systemem Windows. Nie wymagają instalacji – wystarczy je pobrać i kliknąć, by zagrać (format gier i quizów - "exe"). Jeśli chcesz wersję na inny system – napisz do nas, zobaczymy co da się zrobić!</p>
+  </details>
+
+  <h3>🛒 Zamówienie i personalizacja</h3>
+
+  <details>
+    <summary>Jak wygląda proces zakupu?</summary>
+    <p>Najpierw wybierasz produkt w naszym sklepie i opłacasz zamówienie. Następnie zakładasz konto i wypełniasz formularz personalizacji. My tworzymy Twój prezent i przesyłamy gotowy plik.</p>
+  </details>
+
+  <details>
+    <summary>Ile mam czasu na wypełnienie formularza?</summary>
+    <p>Nie musisz się spieszyć – link do formularza jest aktywny bezterminowo.</p>
+  </details>
+
+  <details>
+    <summary>Czy mogę coś zmienić po wysłaniu formularza?</summary>
+    <p>Jeśli jeszcze nie zaczęliśmy realizacji – tak. Po rozpoczęciu tworzenia niestety nie możemy już wprowadzać zmian, bo każdy projekt powstaje indywidualnie.</p>
+  </details>
+
+  <h3>⏱ Czas realizacji i dostawa</h3>
+
+  <details>
+    <summary>Ile trwa realizacja zamówienia?</summary>
+    <p>Do 3 dni roboczych od momentu przesłania formularza. Jeśli zamawiasz wersję fizyczną (pendrive, płyta), dolicz czas dostawy – zwykle 1–2 dni robocze.</p>
+  </details>
+
+  <details>
+    <summary>Jak otrzymam gotowy prezent?</summary>
+    <p>W formie linku do pobrania – wysyłamy go na Twoje konto użytkownika oraz e-mail. Możesz też dokupić wersję fizyczną – na pendrive lub płycie CD/DVD z eleganckim opakowaniem. Wysyłamy kurierem lub do paczkomatu - jak wolisz.</p>
+  </details>
+
+  <details>
+    <summary>Ile kosztuje dostawa fizycznego produktu?</summary>
+    <p>Dostawa paczkomatem kosztuje 15zł, a dostawa kurierem do domu 20zł.</p>
+  </details>
+
+  <h3>🎁 Pomysły i okazje</h3>
+
+  <details>
+    <summary>Na jaką okazję mogę zamówić taki prezent?</summary>
+    <p>To świetny wybór na urodziny, rocznicę, ślub, walentynki, święta, wieczór panieński/kawalerski, Dzień Mamy i wiele innych – każda okazja zyskuje wyjątkową oprawę!</p>
+  </details>
+
+  <details>
+    <summary>Nie mam pomysłu, co wpisać w formularzu – pomożecie?</summary>
+    <p>Oczywiście! Formularz zawiera przykłady i podpowiedzi. A jeśli nadal nie wiesz, co wpisać – napisz do nas, chętnie podpowiemy coś zabawnego lub wzruszającego.</p>
+  </details>
+
+  <h3>💳 Płatności i bezpieczeństwo</h3>
+
+  <details>
+    <summary>Jak mogę zapłacić za zamówienie?</summary>
+    <p>Akceptujemy szybkie płatności online: przelew elektroniczny, BLIK, karta płatnicza. Wszystko odbywa się przez bezpieczną bramkę płatności.</p>
+  </details>
+
+  <details>
+    <summary>Czy moje dane są bezpieczne?</summary>
+    <p>Tak! Przestrzegamy zasad RODO i wykorzystujemy Twoje dane wyłącznie do realizacji zamówienia. Nie przekazujemy ich osobom trzecim i nie zapisujemy ich na dłużej, niż to konieczne - czyli usuwamy je zaraz po zrealizowaniu Twojego zamówienia.</p>
+  </details>
+</div>
+
+
+</section>
+
+
+{% endblock %}
