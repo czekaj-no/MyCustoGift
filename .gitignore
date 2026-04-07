@@ -18,7 +18,11 @@ mycustogame/myproject/venv/
 *.sqlite3
 db.sqlite3
 media/
-static/
+# Track main CSS in repo; keep other static assets local (large binaries)
+mycustogame/myproject/static/favicon.png
+mycustogame/myproject/static/img/
+mycustogame/myproject/static/js/
+mycustogame/myproject/static/przyklady.mp4
 
 # Editors / OS
 .vscode/
