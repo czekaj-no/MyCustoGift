@@ -32,8 +32,12 @@ body {
     color: var(--color-text);
 }
 
+h1 {
+    font-weight: 700;
+}
+
 h2 {
-    font-weight: 300;
+    font-weight: 700;
     color: #000730;
     font-size: 25px;
 }
@@ -427,10 +431,6 @@ footer {
         max-width: 1000px;
         margin: 0 auto;
     }
-
-    .carousel img {
-        height: 300px;
-    }
 }
 
 @media (min-width: 1024px) {
@@ -444,10 +444,6 @@ footer {
 
     .form-section button {
         font-size: 1rem;
-    }
-
-    .carousel img {
-        height: 200px;
     }
 }
 
@@ -483,10 +479,25 @@ footer {
 
 .carousel-item img {
   max-width: 100%;
-  height: auto;
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  object-position: center;
   display: block;
   margin: 0 auto;
   border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  .carousel .carousel-item img {
+    height: 300px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel .carousel-item img {
+    height: 320px;
+  }
 }
 
 
@@ -1464,15 +1475,18 @@ footer {
 }
 
 .product-card img {
+  display: block;
   width: 100%;
-  height: 180px;
-  object-fit: cover;
+  height: 240px;
+  object-fit: contain;
+  object-position: center;
   border-radius: 8px;
-  margin-bottom: 15px;
+  margin: 0 auto 15px;
 }
 
 .product-card h2 {
   font-size: 1.2rem;
+  font-weight: 700;
   margin-bottom: 10px;
 }
 
@@ -1527,8 +1541,19 @@ footer {
   min-width: 280px;
 }
 
-.product-image img {
+.product-detail .product-image img.main-image {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  max-height: min(560px, 78vh);
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.product-detail .product-image img:not(.main-image) {
   border-radius: 8px;
 }
 
@@ -1580,15 +1605,14 @@ footer {
 
 .related-products h2 {
   font-size: 1.5rem;
+  font-weight: 700;
   margin-bottom: 20px;
   color: #000f52;
 }
 
 .related-products .product-card img {
-  max-width: 180px;
-  height: auto;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
+  max-width: 100%;
 }
 
 .remove-btn {
@@ -2806,15 +2830,9 @@ textarea {
   color: #555;
 }
 
-.product-image {
+.product-detail .product-image {
   text-align: center;
   margin-bottom: 20px;
-}
-
-.product-image .main-image {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
 }
 
 .product-gallery {

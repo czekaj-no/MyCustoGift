@@ -1,0 +1,22 @@
+{% extends 'store/account_base.html' %}
+
+{% block title %}Twoje pliki do pobrania | MyCustoGift{% endblock %}
+{% block description %}Pobierz zamówione prezenty: gry, nagrania i inne materiały. Wszystko gotowe do wręczenia lub udostępnienia online.{% endblock %}
+
+{% block account_content %}
+<h2>📂 Twoje pliki do pobrania</h2>
+
+{% if ready_items %}
+  <ul class="file-download-list">
+    {% for item in ready_items %}
+      <li>
+        <strong>{{ item.product.title }}</strong> –
+        <a href="{{ item.ready_file.url }}" download>Pobierz plik</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Nie masz jeszcze żadnych plików do pobrania. Zrealizujemy Twoje zamówienie wkrótce 💛</p>
+{% endif %}
+
+{% endblock %}
