@@ -157,8 +157,27 @@ def playable_products(request):
 
 @login_required
 def my_orders_view(request):
-    orders = Order.objects.filter(user=request.user).prefetch_related('items__product')
-    return render(request, 'store/my_orders.html', {'orders': orders})
+    orders = Order.objects.filter(user=request.user).prefetch_related('items__product', 'items__customizations')
+    order_groups = []
+
+    for order in orders:
+        rows = []
+        for item in order.items.all():
+            customizations_by_unit = {c.unit_index: c for c in item.customizations.all()}
+            for unit_index in range(1, item.quantity + 1):
+                rows.append({
+                    'item': item,
+                    'unit_index': unit_index,
+                    'unit_total': item.quantity,
+                    'customization': customizations_by_unit.get(unit_index),
+                })
+
+        order_groups.append({
+            'order': order,
+            'rows': rows,
+        })
+
+    return render(request, 'store/my_orders.html', {'order_groups': order_groups})
 
 def account_redirect(request):
     if request.user.is_authenticated:
@@ -216,68 +235,77 @@ def customization_view(request):
             if not item.product.custom_form:
                 continue  # pomiń, jeśli produkt nie ma przypisanego formularza
 
-            customization, _ = Customization.objects.get_or_create(
-                order_item=item,
-                defaults={'form': item.product.custom_form}
-            )
+            for unit_index in range(1, item.quantity + 1):
+                customization, _ = Customization.objects.get_or_create(
+                    order_item=item,
+                    unit_index=unit_index,
+                    defaults={'form': item.product.custom_form}
+                )
 
-            # Sprawdź, czy to formularz, którego dotyczy POST
-            is_active = False
-            if request.method == "POST":
-                form_id = request.POST.get("form_id")
-                is_active = str(customization.id) == form_id
+                # Sprawdź, czy to formularz, którego dotyczy POST
+                is_active = False
+                if request.method == "POST":
+                    form_id = request.POST.get("form_id")
+                    is_active = str(customization.id) == form_id
 
-            # Czy wymagamy pełnych danych?
-            require_all_fields = is_active and f"send-{form_id}" in request.POST
+                # Czy wymagamy pełnych danych?
+                require_all_fields = is_active and f"send-{form_id}" in request.POST
 
-            # Pobierz formularz
-            form = get_custom_form_for_product(
-                item.product,
-                instance=customization,
-                require_all_fields=require_all_fields
-            )
+                # Pobierz formularz
+                form = get_custom_form_for_product(
+                    item.product,
+                    instance=customization,
+                    require_all_fields=require_all_fields
+                )
 
-            if is_active:
-                form = form.__class__(request.POST, request.FILES, instance=customization)
+                if is_active:
+                    form = form.__class__(request.POST, request.FILES, instance=customization)
 
-                if form.is_valid():
-                    # 🧠 1. Dane tekstowe (wszystko poza plikami)
-                    customization.data = {
-                        key: value for key, value in form.cleaned_data.items()
-                        if key not in form._custom_file_fields and not hasattr(value, 'read')
-                    }
-                    customization.save()
-
-                    # 🧹 2. Czyścimy stare pliki (opcjonalnie, jeśli nadpisujesz)
-                    customization.files.all().delete()
-
-                    # 💾 3. Zapisujemy pliki
-                    for field_name in form._custom_file_fields:
-                        file = form.cleaned_data.get(field_name)
-                        if file:
-                            CustomizationFile.objects.create(
-                                customization=customization,
-                                label=field_name,
-                                file=file
-                            )
-
-                    # 📨 4. Obsługa przycisków
-                    if f"send-{form_id}" in request.POST:
-                        customization.sent = True
+                    if form.is_valid():
+                        # 🧠 1. Dane tekstowe (wszystko poza plikami)
+                        customization.data = {
+                            key: value for key, value in form.cleaned_data.items()
+                            if key not in form._custom_file_fields and not hasattr(value, 'read')
+                        }
                         customization.save()
-                        messages.success(request,
-                                         f"Dane dla produktu '{item.product.title}' zostały wysłane do realizacji.")
-                    elif f"save-{form_id}" in request.POST:
-                        messages.success(request, f"Dane dla produktu '{item.product.title}' zostały zapisane.")
-                    return redirect('customization')
 
-            customizations.append({
-                "product": item.product,
-                "form": form,
-                "id": customization.id,
-                "sent": customization.sent,
-                "entry_instance": customization
-            })
+                        # 🧹 2. Czyścimy stare pliki (opcjonalnie, jeśli nadpisujesz)
+                        customization.files.all().delete()
+
+                        # 💾 3. Zapisujemy pliki
+                        for field_name in form._custom_file_fields:
+                            file = form.cleaned_data.get(field_name)
+                            if file:
+                                CustomizationFile.objects.create(
+                                    customization=customization,
+                                    label=field_name,
+                                    file=file
+                                )
+
+                        # 📨 4. Obsługa przycisków
+                        if f"send-{form_id}" in request.POST:
+                            customization.sent = True
+                            customization.save()
+                            messages.success(
+                                request,
+                                f"Dane dla produktu '{item.product.title}' (szt. {unit_index}) zostały wysłane do realizacji."
+                            )
+                        elif f"save-{form_id}" in request.POST:
+                            messages.success(
+                                request,
+                                f"Dane dla produktu '{item.product.title}' (szt. {unit_index}) zostały zapisane."
+                            )
+                        return redirect('customization')
+
+                customizations.append({
+                    "product": item.product,
+                    "form": form,
+                    "id": customization.id,
+                    "sent": customization.sent,
+                    "entry_instance": customization,
+                    "unit_index": unit_index,
+                    "unit_total": item.quantity,
+                })
 
     return render(request, "store/customization_form.html", {
         "customizations": customizations

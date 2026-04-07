@@ -154,14 +154,23 @@ class QRCode(models.Model):
 
 
 class Customization(models.Model):
-    order_item = models.OneToOneField(OrderItem, on_delete=models.CASCADE, related_name='customization')
+    order_item = models.ForeignKey(OrderItem, on_delete=models.CASCADE, related_name='customizations')
+    unit_index = models.PositiveIntegerField(default=1)
     form = models.ForeignKey(CustomForm, on_delete=models.CASCADE)
     sent = models.BooleanField(default=False)
     data = models.JSONField(blank=True, null=True)  # <-- TU zapisujemy dane z formularza
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['order_item', 'unit_index'],
+                name='unique_customization_per_order_item_unit'
+            )
+        ]
+
 
     def __str__(self):
-        return f"Personalizacja: {self.order_item}"
+        return f"Personalizacja: {self.order_item} (szt. {self.unit_index})"
 
 class CustomizationFile(models.Model):
     customization = models.ForeignKey('Customization', on_delete=models.CASCADE, related_name='files')

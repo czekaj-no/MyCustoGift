@@ -11,6 +11,9 @@
   {% for entry in customizations %}
     <div class="customization-block">
       <h3>{{ entry.product.title }}</h3>
+      {% if entry.unit_total > 1 %}
+        <p><strong>Sztuka {{ entry.unit_index }} z {{ entry.unit_total }}</strong></p>
+      {% endif %}
 
       {% if entry.sent %}
         <p>✅ Dane do personalizacji zostały już wysłane.</p>

@@ -7,8 +7,9 @@
 
 <h2>Moje zamówienia</h2>
 
-{% for order in orders %}
-  {% for item in order.items.all %}
+{% for group in order_groups %}
+  {% for row in group.rows %}
+    {% with order=group.order item=row.item %}
 
     <!-- Nagłówek zamówienia -->
     <p class="order-header">
@@ -22,6 +23,9 @@
       <div class="order-title-row">
         {{ item.product.category|capfirst }}: <strong>{{ item.product.title }}</strong>
       </div>
+      {% if row.unit_total > 1 %}
+        <p><strong>Sztuka {{ row.unit_index }} z {{ row.unit_total }}</strong></p>
+      {% endif %}
 
       <!-- Tabela dodatków -->
       <table class="order-table">
@@ -77,7 +81,7 @@
   🔴 Anulowane
 {% elif item.order.status == "zrealizowane" or item.ready_file %}
   🟢 Zrealizowane
-{% elif item.order.status == "w-trakcie" or item.customization.sent and not item.ready_file %}
+{% elif item.order.status == "w-trakcie" or row.customization.sent and not item.ready_file %}
   🔵 Realizujemy Twoje zamówienie
 {% else %}
   🟡 Czekamy na Twoje dane
@@ -114,7 +118,7 @@
 </table>
 
     </div>
-
+    {% endwith %}
   {% endfor %}
 {% endfor %}
 
